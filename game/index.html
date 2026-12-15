@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atlas — Spot the Difference</title>
+<meta name="description" content="Twinlight Atlas: six hand-drawn twin scenes. Find every difference before the light runs out.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+    <div>
+      <h1>Twinlight Atlas</h1>
+      <p class="tagline">Six twin scenes. One of them is lying.</p>
+    </div>
+  </div>
+  <div class="masthead-actions">
+    <button id="btn-sound" class="chip-btn" type="button" aria-pressed="true" title="Toggle sound (S)">♪ Sound on</button>
+    <button id="btn-menu" class="chip-btn" type="button" title="Scene atlas (Esc)">Atlas</button>
+  </div>
+</header>
+
+<section class="hud" aria-label="Game status">
+  <div class="hud-cell hud-scene">
+    <span class="hud-label" id="scene-kicker">Scene 1 of 6 · Gentle</span>
+    <strong id="scene-title">Harbor Dawn</strong>
+  </div>
+  <div class="hud-cell hud-found">
+    <span class="hud-label">Found</span>
+    <strong><span id="found-count">0</span><span class="hud-dim"> / </span><span id="total-count">6</span></strong>
+    <span id="progress-dots" class="progress-dots" aria-hidden="true"></span>
+  </div>
+  <div class="hud-cell hud-left" aria-live="polite">
+    <strong id="left-count">6</strong>
+    <span class="hud-label">differences<br>still hiding</span>
+  </div>
+  <div class="hud-cell hud-timer">
+    <span class="hud-label">Light left</span>
+    <strong id="timer-text">2:00</strong>
+  </div>
+  <div class="hud-cell hud-score">
+    <span class="hud-label">Score</span>
+    <strong id="score-text">0</strong>
+    <span id="streak-text" class="streak" aria-live="polite"></span>
+  </div>
+</section>
+
+<div class="timer-track" aria-hidden="true"><div id="timer-bar"></div></div>
+
+<main class="stage" id="stage">
+  <figure class="panel" id="panel-left">
+    <figcaption><span class="panel-tag">Original</span><span class="panel-hint">click a difference on either twin</span></figcaption>
+    <div class="canvas-wrap">
+      <canvas id="canvas-left" width="800" height="600" tabindex="0" role="application"
+        aria-label="Original picture. Use arrow keys to move the crosshair and Enter to mark a difference."></canvas>
+    </div>
+  </figure>
+
+  <div class="versus" aria-hidden="true"><span>vs</span></div>
+
+  <figure class="panel" id="panel-right">
+    <figcaption><span class="panel-tag twin">The Twin</span><span class="panel-hint" id="mistake-text">wrong guesses cost 5 seconds</span></figcaption>
+    <div class="canvas-wrap">
+      <canvas id="canvas-right" width="800" height="600" tabindex="0" role="application"
+        aria-label="Twin picture with differences hidden in it. Use arrow keys to move the crosshair and Enter to mark a difference."></canvas>
+    </div>
+  </figure>
+
+  <canvas id="lens" width="220" height="220" aria-hidden="true"></canvas>
+
+  <div class="overlay" id="overlay">
+    <div class="overlay-card" id="overlay-card"></div>
+  </div>
+</main>
+
+<nav class="controls" aria-label="Game controls">
+  <button id="btn-hint" class="action-btn" type="button">Hint <span class="key">H</span> <span class="btn-note" id="hint-note">3 left · −10s</span></button>
+  <button id="btn-blink" class="action-btn" type="button">Blink compare <span class="key">B</span> <span class="btn-note" id="blink-note">2 left</span></button>
+  <button id="btn-lens" class="action-btn" type="button" aria-pressed="false">Magnifier <span class="key">M</span></button>
+  <button id="btn-pause" class="action-btn" type="button">Pause <span class="key">P</span></button>
+  <button id="btn-restart" class="action-btn" type="button">Restart scene <span class="key">R</span></button>
+</nav>
+
+<footer class="howto">
+  <p><strong>How to play:</strong> the twin on the right hides small changes — a colour swapped, a thing missing, a clock telling a different time.
+  Click the spot on <em>either</em> picture to ring it on both. Chain finds for streak bonuses, spend hints and blinks wisely,
+  and clear all six scenes before the light runs out. Keyboard: arrows + Enter aim, <span class="key">H</span> hint,
+  <span class="key">B</span> blink, <span class="key">M</span> magnifier, <span class="key">P</span> pause.</p>
+  <p class="sr-only" id="announcer" aria-live="assertive"></p>
+</footer>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
